@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/markus/projects/nintendo-ds/pixel-editor/build",
+  "command": "/opt/wonderful/toolchain/gcc-arm-none-eabi/bin/arm-none-eabi-g++  -I/opt/wonderful/thirdparty/blocksds/external/nflib/include -isystem /opt/wonderful/thirdparty/blocksds/core/libs/dswifi/include -isystem /opt/wonderful/thirdparty/blocksds/core/libs/libteak/include -isystem /opt/wonderful/thirdparty/blocksds/core/libs/libxm7/include -isystem /opt/wonderful/thirdparty/blocksds/core/libs/maxmod/include -isystem /opt/wonderful/thirdparty/blocksds/core/libs/libnds/include -march=armv5te -mcpu=arm946e-s+nofp -mtune=arm946e-s -ffunction-sections -fdata-sections -D__NDS__ -D__BLOCKSDS__ -DARM9 -g -O2 -DNDEBUG -o CMakeFiles/app.dir/source/main.o -c /home/markus/projects/nintendo-ds/pixel-editor/source/main.cpp",
+  "file": "/home/markus/projects/nintendo-ds/pixel-editor/source/main.cpp",
+  "output": "CMakeFiles/app.dir/source/main.o"
+}
+]
