@@ -1,4 +1,0 @@
-/home/markus/projects/nintendo-ds/pixel-editor/build/CMakeFiles/app.dir
-/home/markus/projects/nintendo-ds/pixel-editor/build/CMakeFiles/app_nds.dir
-/home/markus/projects/nintendo-ds/pixel-editor/build/CMakeFiles/edit_cache.dir
-/home/markus/projects/nintendo-ds/pixel-editor/build/CMakeFiles/rebuild_cache.dir
