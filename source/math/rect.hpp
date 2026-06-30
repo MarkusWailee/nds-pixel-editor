@@ -11,47 +11,68 @@ template <typename T>
 class Rect
 {
 public:
-    Rect();
-    Rect(T x, T y, T w, T h) : x(x), y(y), w(w), h(h){}
-    Rect(const Vec2<T>& pos, const Vec2<T>& dim);
-    static bool Overlap(const Rect& r1, const Rect& r2);
-    static bool Contains(const Rect& r, Vec2<T> p);
+    Rect() = default;
+    Rect(Vec2<T> pos, Vec2<T> size);
+    Rect(T x, T y, T w, T h);
     static Rect Intersection(const Rect& r1, const Rect& r2);
 
-    bool        Contains(Vec2<T> p) { return Contains(*this, p); }
-    bool        Overlap(const Rect& r) { return Overlap(*this, r); }
-    Rect        Intersection(const Rect& r) { return Intersection(*this, r); }
+    bool Contains(Vec2<T> p);
+    bool Contains(const Rect& r);
+    bool Overlap(const Rect& r);
+    Rect Intersection(const Rect& r)
+    {
+        return Intersection(*this, r);
+    }
 
-    T x = 0;
-    T y = 0;
-    T w = 0;
-    T h = 0;
+    Vec2<T> pos;
+    Vec2<T> size;
 };
 
 template <typename T>
-bool Rect<T>::Overlap(const Rect& r1, const Rect& r2)
+Rect<T>::Rect(T x, T y, T w, T h)
+    : pos(x, y)
+    , size(w, h)
 {
-    return (r1.x < r2.x + r2.w && r1.x + r1.w > r2.x && r1.y < r2.y + r2.h && r1.y + r1.h > r2.y);
+}
+template <typename T>
+Rect<T>::Rect(Vec2<T> pos, Vec2<T> size)
+    : pos(pos)
+    , size(size)
+{
+}
+template <typename T>
+bool Rect<T>::Overlap(const Rect& r2)
+{
+    return (
+        pos.x < r2.pos.x + r2.size.x && pos.x + size.x > r2.pos.x && pos.y < r2.pos.y + r2.size.y
+        && pos.y + size.y > r2.pos.y
+    );
 }
 
 template <typename T>
-bool Rect<T>::Contains(const Rect& r, Vec2<T> p)
+bool Rect<T>::Contains(Vec2<T> p)
 {
-    return (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h);
+    return (p.x >= pos.x && p.x <= pos.x + size.x && p.y >= pos.y && p.y <= pos.y + size.y);
+}
+template <typename T>
+bool Rect<T>::Contains(const Rect& r)
+{
+    return r.pos.x >= pos.x && r.pos.y >= pos.y && r.pos.x + r.size.x <= pos.x + size.x
+        && r.pos.y + r.size.y <= pos.y + size.y;
 }
 
 template <typename T>
 Rect<T> Rect<T>::Intersection(const Rect& r1, const Rect& r2)
 {
     Rect r;
-    if (Overlap(r1, r2))
+    if (r1.Overlap(r2))
     {
-        r.x         = std::max(r1.x, r2.x);
-        r.y         = std::max(r1.y, r2.y);
-        int outer_x = std::min(r1.x + r1.w, r2.x + r2.w);
-        int outer_y = std::min(r1.y + r1.h, r2.y + r2.h);
-        r.w         = abs(outer_x - r.x);
-        r.h         = abs(outer_y - r.y);
+        r.pos.x     = std::max(r1.pos.x, r2.pos.x);
+        r.pos.y     = std::max(r1.pos.y, r2.pos.y);
+        int outer_x = std::min(r1.pos.x + r1.size.x, r2.pos.x + r2.size.x);
+        int outer_y = std::min(r1.pos.y + r1.size.y, r2.pos.y + r2.size.y);
+        r.size.x    = abs(outer_x - r.pos.x);
+        r.size.y    = abs(outer_y - r.pos.y);
     }
     return r;
 }
