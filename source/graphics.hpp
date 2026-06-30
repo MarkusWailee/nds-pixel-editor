@@ -67,11 +67,11 @@ struct BitmapCanvas : public Bitmap<T>
     Recti GetRect() const;
 
 	// Draws a line onto bitmap
-    Recti DrawLine(Vec2i p1, Vec2i p2, int thickness, T value);
+    void DrawLine(Vec2i p1, Vec2i p2, int thickness, T value);
 	// Draws a box onto bitmap
-    Recti DrawBox(Recti r, T value);
+    void DrawBox(Recti r, T value);
 	// Draws a bitmap onto bitmap
-    void  DrawBitmap(Vec2i p, const Bitmap<T>& bitmap);
+    void DrawBitmap(Vec2i p, const Bitmap<T>& bitmap);
 
     // Removes excess empty pixels
     // and shrinks to the smallest rectangle possible
@@ -160,10 +160,10 @@ BitmapCanvas<T>::BitmapCanvas(Recti rect)
 template <typename T>
 Recti BitmapCanvas<T>::GetRect() const
 {
-    return Rect(pos, this->dim_);
+    return Recti(pos, this->dim_);
 }
 template <typename T>
-Recti BitmapCanvas<T>::DrawLine(Vec2i a, Vec2i b, int thickness, T value)
+void BitmapCanvas<T>::DrawLine(Vec2i a, Vec2i b, int thickness, T value)
 {
     if (thickness == 1)
     {
@@ -175,33 +175,32 @@ Recti BitmapCanvas<T>::DrawLine(Vec2i a, Vec2i b, int thickness, T value)
         {
             this->GetPixel(a + ab * i / dif) = value;
         }
-        return Recti(std::min(a.x, b.x), std::min(a.y, b.y), w, h);
+        // return Recti(std::min(a.x, b.x), std::min(a.y, b.y), w, h);
     }
 }
 template <typename T>
-Recti BitmapCanvas<T>::DrawBox(Recti r, T value)
+void BitmapCanvas<T>::DrawBox(Recti r, T value)
 {
     for (int y = r.pos.y; y <= r.pos.y + r.size.y; y++)
     {
         Vec2i p(r.pos.x, y);
         std::fill_n(&this->GetPixel(p), r.size.x, value);
     }
-    return r;
 }
 
 template <typename T>
-void BitmapCanvas<T>::DrawBitmap(Vec2i p, const Bitmap<T>& bitmap)
+void BitmapCanvas<T>::DrawBitmap(Vec2i pos, const Bitmap<T>& bitmap)
 {
-	p = Clamp(p, Vec2i(0,0), this->GetDim());
-	Vec2i dim = Clamp(p+bitmap.GetDim(), Vec2i(0, 0), this->GetDim())-p;
+	Vec2i s = Max(pos, Vec2i(0, 0));
+	Vec2i dim = Min(pos + bitmap.GetDim(), this->GetDim()) - s;
+	Vec2i s2 = Min(pos, Vec2i(0,0));
 	for(int y = 0; y < dim.y; y++)
 	{
 		for(int x = 0; x < dim.x; x++)
 		{
-			Vec2i v(x,y);
-			auto pixel = bitmap.GetPixel(v);
-			if(pixel)
-				this->GetPixel(v + p) = pixel;
+			Vec2i i(x,y);
+			auto pixel = bitmap.GetPixel(i - s2);
+			this->GetPixel(i + s) = pixel;
 		}
 	}
 }
